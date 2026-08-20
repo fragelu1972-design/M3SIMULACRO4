@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro de Examen - Unidad 4: Operativa de Recepción</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #004d40;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #004d40;
+            margin: 0;
+            font-size: 24px;
+        }
+        #cronometro {
+            background-color: #e0f2f1;
+            color: #004d40;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #00796b;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .justificacion {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 4px solid #00796b;
+            font-size: 14px;
+            color: #004d40;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        button.btn-reset {
+            background-color: #c62828;
+        }
+        button.btn-reset:hover {
+            background-color: #8e0000;
+        }
+        #resultado {
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 18px;
+            color: #004d40;
+            display: none;
+        }
+        #resultado h3 {
+            margin-top: 0;
+            color: #004d40;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .stat-item span {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
+        }
+        .stat-aciertos { color: #2e7d32; }
+        .stat-fallos { color: #c62828; }
+        .stat-blanco { color: #f57f17; }
+        
+        .correct {
+            border: 1px solid #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border: 1px solid #c62828;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-flex">
+        <h1>Simulacro de Examen - Unidad 4</h1>
+        <div id="cronometro">⏱️ 00:00</div>
+    </div>
+    
+    <form id="quizForm">
+        <!-- P1 -->
+        <div class="question" data-answer="b" id="q1">
+            <p>1. ¿Por qué la labor diaria del departamento de mostrador es fundamental dentro de la estructura hotelera?</p>
+            <div class="options">
+                <label><input type="radio" name="p1" value="a"> a) Porque gestiona las compras de economato y bodega.</label>
+                <label><input type="radio" name="p1" value="b"> b) Porque es el departamento que tiene un mayor contacto con el cliente.</label>
+                <label><input type="radio" name="p1" value="c"> c) Porque elabora de forma exclusiva los menús del restaurante.</label>
+                <label><input type="radio" name="p1" value="d"> d) Porque realiza el mantenimiento técnico de las habitaciones.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El departamento de mostrador es el que tiene mayor contacto con el cliente, siendo fundamental para cumplir con los estándares de calidad[cite: 5].</div>
+        </div>
+
+        <!-- P2 -->
+        <div class="question" data-answer="c" id="q2">
+            <p>2. ¿Cuál es el rango de cobertura temporal de las funciones del departamento de mostrador sobre el cliente?</p>
+            <div class="options">
+                <label><input type="radio" name="p2" value="a"> a) Únicamente durante la realización del check-in.</label>
+                <label><input type="radio" name="p2" value="b"> b) Exclusivamente en el momento del cobro de la factura.</label>
+                <label><input type="radio" name="p2" value="c"> c) Desde su llegada hasta su salida.</label>
+                <label><input type="radio" name="p2" value="d"> d) Solamente durante las horas de auditoría nocturna.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Sus funciones son muy amplias, ya que se encarga del cliente de manera integral desde su llegada hasta su salida[cite: 5].</div>
+        </div>
+
+        <!-- P3 -->
+        <div class="question" data-answer="a" id="q3">
+            <p>3. ¿Cuáles son los tres turnos de trabajo diferenciados en una recepción estándar?</p>
+            <div class="options">
+                <label><input type="radio" name="p3" value="a"> a) Turno de mañana, turno de tarde y turno de noche.</label>
+                <label><input type="radio" name="p3" value="b"> b) Turno de apertura, turno de refuerzo y turno de cierre.</label>
+                <label><input type="radio" name="p3" value="c"> c) Turno de producción, turno de caja y turno de auditoría.</label>
+                <label><input type="radio" name="p3" value="d"> d) Turno de administración, turno comercial y turno de pisos.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En toda recepción existen tres turnos bien diferenciados: turno de mañana, de tarde y de noche[cite: 5].</div>
+        </div>
+
+        <!-- P4 -->
+        <div class="question" data-answer="b" id="q4">
+            <p>4. ¿Cuál es el horario estándar asignado al turno de mañana en la operativa de recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p4" value="a"> a) De 08:00 a 16:00 horas.</label>
+                <label><input type="radio" name="p4" value="b"> b) De 07:00 a 15:00 horas.</label>
+                <label><input type="radio" name="p4" value="c"> c) De 06:00 a 14:00 horas.</label>
+                <label><input type="radio" name="p4" value="d"> d) De 09:00 a 17:00 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El horario estándar del turno de mañana comprende de las 07:00 a las 15:00 horas[cite: 5].</div>
+        </div>
+
+        <!-- P5 -->
+        <div class="question" data-answer="c" id="q5">
+            <p>5. ¿Cuál es el horario habitual establecido para el turno de tarde?</p>
+            <div class="options">
+                <label><input type="radio" name="p5" value="a"> a) De 14:00 a 22:00 horas.</label>
+                <label><input type="radio" name="p5" value="b"> b) De 16:00 a 00:00 horas.</label>
+                <label><input type="radio" name="p5" value="c"> c) De 15:00 a 23:00 horas.</label>
+                <label><input type="radio" name="p5" value="d"> d) De 13:00 a 21:00 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de tarde se desarrolla habitualmente desde las 15:00 hasta las 23:00 horas[cite: 5].</div>
+        </div>
+
+        <!-- P6 -->
+        <div class="question" data-answer="c" id="q6">
+            <p>6. ¿En qué horario se desarrolla de manera estándar el turno de noche?</p>
+            <div class="options">
+                <label><input type="radio" name="p6" value="a"> a) De 22:00 a 06:00 horas.</label>
+                <label><input type="radio" name="p6" value="b"> b) De 00:00 a 08:00 horas.</label>
+                <label><input type="radio" name="p6" value="c"> c) De 23:00 a 07:00 horas.</label>
+                <label><input type="radio" name="p6" value="d"> d) De 01:00 a 09:00 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de noche cubre la franja horaria comprendida entre las 23:00 y las 07:00 horas[cite: 5].</div>
+        </div>
+
+        <!-- P7 -->
+        <div class="question" data-answer="b" id="q7">
+            <p>7. ¿Cuál es la razón operativa por la cual pueden existir turnos intermedios en una recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p7" value="a"> a) Para sustituir al jefe de recepción durante sus vacaciones.</label>
+                <label><input type="radio" name="p7" value="b"> b) En función del volumen de trabajo como refuerzo de la mañana y la tarde.</label>
+                <label><input type="radio" name="p7" value="c"> c) Únicamente para realizar la limpieza de las zonas nobles.</label>
+                <label><input type="radio" name="p7" value="d"> d) Para atender exclusivamente las peticiones de los clientes VIP.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En función del volumen de trabajo pueden existir turnos intermedios diseñados como refuerzo de la mañana y de la tarde[cite: 5].</div>
+        </div>
+
+        <!-- P8 -->
+        <div class="question" data-answer="c" id="q8">
+            <p>8. ¿En qué operativa principal está más centrado el turno de mañana?</p>
+            <div class="options">
+                <label><input type="radio" name="p8" value="a"> a) En la auditoría nocturna de producción.</label>
+                <label><input type="radio" name="p8" value="b"> b) En el check-in de grupos.</label>
+                <label><input type="radio" name="p8" value="c"> c) En el check-out de los clientes.</label>
+                <label><input type="radio" name="p8" value="d"> d) En la captación de clientes walk-in.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de mañana está técnicamente más centrado en la realización del check-out de los clientes[cite: 5].</div>
+        </div>
+
+        <!-- P9 -->
+        <div class="question" data-answer="b" id="q9">
+            <p>9. ¿Cuál es el enfoque operativo prioritario asignado al turno de tarde?</p>
+            <div class="options">
+                <label><input type="radio" name="p9" value="a"> a) La auditoría contable del PMS.</label>
+                <label><input type="radio" name="p9" value="b"> b) El check-in y la atención al cliente.</label>
+                <label><input type="radio" name="p9" value="c"> c) La emisión masiva de facturas de agencias.</label>
+                <label><input type="radio" name="p9" value="d"> d) La programación de las llamadas del servicio despertador.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de tarde enfoca su operativa principal en el check-in y en la atención directa al cliente[cite: 5].</div>
+        </div>
+
+        <!-- P10 -->
+        <div class="question" data-answer="c" id="q10">
+            <p>10. ¿De qué proceso técnico fundamental se encarga el turno de noche?</p>
+            <div class="options">
+                <label><input type="radio" name="p10" value="a"> a) Del control de comandas del restaurante.</label>
+                <label><input type="radio" name="p10" value="b"> b) De la asignación inicial de plantas para el día siguiente.</label>
+                <label><input type="radio" name="p10" value="c"> c) De la auditoría nocturna.</label>
+                <label><input type="radio" name="p10" value="d"> d) De la revisión del inventario del minibar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de noche tiene asignado como proceso de trabajo clave la auditoría nocturna[cite: 5].</div>
+        </div>
+
+        <!-- P11 -->
+        <div class="question" data-answer="c" id="q11">
+            <p>11. ¿Qué turno sostiene el mayor peso de actividades de mano corriente y caja?</p>
+            <div class="options">
+                <label><input type="radio" name="p11" value="a"> a) El turno de tarde.</label>
+                <label><input type="radio" name="p11" value="b"> b) El turno de noche.</label>
+                <label><input type="radio" name="p11" value="c"> c) El turno de mañana.</label>
+                <label><input type="radio" name="p11" value="d"> d) El turno de refuerzo intermedio.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El turno de mañana es el que soporta el mayor peso de actividades relativas a la mano corriente y la caja[cite: 5].</div>
+        </div>
+
+        <!-- P12 -->
+        <div class="question" data-answer="b" id="q12">
+            <p>12. ¿Cuál es el cuaderno de uso interno donde se anotan las incidencias relevantes entre turnos?</p>
+            <div class="options">
+                <label><input type="radio" name="p12" value="a"> a) El kardex de clientes.</label>
+                <label><input type="radio" name="p12" value="b"> b) El libro de novedades.</label>
+                <label><input type="radio" name="p12" value="c"> c) La rooming list.</label>
+                <label><input type="radio" name="p12" value="d"> d) El registro de policía.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El libro de novedades es el cuaderno interno de recepción destinado a reflejar por escrito las incidencias y tareas entre turnos[cite: 5].</div>
+        </div>
+
+        <!-- P13 -->
+        <div class="question" data-answer="b" id="q13">
+            <p>13. ¿Qué datos se deben hacer constar en el libro de novedades?</p>
+            <div class="options">
+                <label><input type="radio" name="p13" value="a"> a) Las tarifas secretas del hotel y las contraseñas del PMS.</label>
+                <label><input type="radio" name="p13" value="b"> b) Todo lo relevante que necesite conocer el turno siguiente (mensajes, averías pendientes, llamadas a agencias).</label>
+                <label><input type="radio" name="p13" value="c"> c) Los currículums vitae de los candidatos a recepción.</label>
+                <label><input type="radio" name="p13" value="d"> d) Los contratos mercantiles firmados con las OTA.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Debe anotarse todo lo relevante que deba conocer el turno siguiente, como mensajes a clientes, llamadas a agencias o averías pendientes[cite: 5].</div>
+        </div>
+
+        <!-- P14 -->
+        <div class="question" data-answer="b" id="q14">
+            <p>14. Durante el cambio de turno, ¿qué debe hacerse obligatoriamente con el documento de arqueo de caja?</p>
+            <div class="options">
+                <label><input type="radio" name="p14" value="a"> a) Se debe enviar por correo a la Agencia Tributaria.</label>
+                <label><input type="radio" name="p14" value="b"> b) Debe ser firmado por ambas partes (el turno que entrega y el que recibe).</label>
+                <label><input type="radio" name="p14" value="c"> c) Debe destruirse una vez finalizado el recuento.</label>
+                <label><input type="radio" name="p14" value="d"> d) Se adjunta únicamente al parte de mantenimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Durante el cambio de turno se debe comprobar el estado de la caja y ambas partes (saliente e entrante) deben firmar el arqueo[cite: 5].</div>
+        </div>
+
+        <!-- P15 -->
+        <div class="question" data-answer="b" id="q15">
+            <p>15. ¿Cómo se define formalmente el concepto de "Fondo de caja"?</p>
+            <div class="options">
+                <label><input type="radio" name="p15" value="a"> a) Es la ganancia total del hotel en un mes.</label>
+                <label><input type="radio" name="p15" value="b"> b) Es el dinero que se deja diariamente en la caja para disponer de cambio.</label>
+                <label><input type="radio" name="p15" value="c"> c) Es la suma de los cobros realizados mediante datáfono.</label>
+                <label><input type="radio" name="p15" value="d"> d) Es el saldo pendiente de cobro de las facturas de agencias a crédito.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El fondo de caja es el dinero de cambio que se deja de forma diaria y fija en la caja para realizar cobros[cite: 5].</div>
+        </div>
+
+        <!-- P16 -->
+        <div class="question" data-answer="b" id="q16">
+            <p>16. En un cuadre de caja perfecto, ¿cuál debe ser el valor matemático del descuadre?</p>
+            <div class="options">
+                <label><input type="radio" name="p16" value="a"> a) Debe ser mayor que el fondo de caja.</label>
+                <label><input type="radio" name="p16" value="b"> b) Deberá ser 0.</label>
+                <label><input type="radio" name="p16" value="c"> c) Igual al 10% del total cobrado con tarjeta.</label>
+                <label><input type="radio" name="p16" value="d"> d) Un valor positivo correspondiente a las propinas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la plantilla oficial de un cuadre de caja se especifica expresamente que el descuadre debe ser igual a 0[cite: 5].</div>
+        </div>
+
+        <!-- P17 -->
+        <div class="question" data-answer="b" id="q17">
+            <p>17. ¿Qué turno programa el servicio despertador y cuál comprueba que se haya activado?</p>
+            <div class="options">
+                <label><input type="radio" name="p17" value="a"> a) Lo programa la tarde y lo comprueba la noche.</label>
+                <label><input type="radio" name="p17" value="b"> b) Lo programa la noche y lo comprueba la mañana.</label>
+                <label><input type="radio" name="p17" value="c"> c) Lo programa la mañana y lo comprueba la tarde.</label>
+                <label><input type="radio" name="p17" value="d"> d) Lo programa el restaurante y lo comprueba la recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El recepcionista de noche debe programar los despertadores y el de mañana comprueba si se activaron o llama al cliente[cite: 5].</div>
+        </div>
+
+        <!-- P18 -->
+        <div class="question" data-answer="b" id="q18">
+            <p>18. En el turno de mañana, ¿para qué es necesario comprobar las salidas previstas y el saldo de sus cuentas?</p>
+            <div class="options">
+                <label><input type="radio" name="p18" value="a"> a) Para cobrarles un recargo por salida anticipada.</label>
+                <label><input type="radio" name="p18" value="b"> b) Para saber qué clientes deben pasar por recepción obligatoriamente antes de dejar su habitación.</label>
+                <label><input type="radio" name="p18" value="c"> c) Para enviarles publicidad al correo personal.</label>
+                <label><input type="radio" name="p18" value="d"> d) Para cancelar sus reservas en el libro de policía.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Conocer las salidas y sus saldos permite saber de antemano qué clientes tienen la obligación de pasar por recepción antes de irse[cite: 5].</div>
+        </div>
+
+        <!-- P19 -->
+        <div class="question" data-answer="b" id="q19">
+            <p>19. Si un cliente abonó su factura la noche anterior por llevar prisa y se marcha sin pasar por recepción, ¿cuándo se entera recepción de la salida?</p>
+            <div class="options">
+                <label><input type="radio" name="p19" value="a"> a) De forma automática en el PMS a las 08:00 AM.</label>
+                <label><input type="radio" name="p19" value="b"> b) Hasta que el departamento de pisos le informe.</label>
+                <label><input type="radio" name="p19" value="c"> c) Cuando el cliente llama desde el aeropuerto.</label>
+                <label><input type="radio" name="p19" value="d"> d) Al realizar la auditoría nocturna del día siguiente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si el cliente pagó la noche antes y no pasa por recepción, el departamento no tendrá constancia de la salida hasta que el departamento de pisos lo informe[cite: 5].</div>
+        </div>
+
+        <!-- P20 -->
+        <div class="question" data-answer="b" id="q20">
+            <p>20. ¿Qué se debe revisar en el listado de llegadas previstas durante el turno de mañana antes de comunicar a la gobernanta?</p>
+            <div class="options">
+                <label><input type="radio" name="p20" value="a"> a) El número de tarjeta de crédito de cada cliente.</label>
+                <label><input type="radio" name="p20" value="b"> b) Las atenciones que tengan (clientes VIP, habituales, camas supletorias, etc.).</label>
+                <label><input type="radio" name="p20" value="c"> c) El país de procedencia del vehículo del huésped.</label>
+                <label><input type="radio" name="p20" value="d"> d) La hora exacta en que reservaron por internet.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se revisan las llegadas previstas y sus atenciones (VIP, habituales, camas supletorias) para coordinarlas[cite: 5].</div>
+        </div>
+
+        <!-- P21 -->
+        <div class="question" data-answer="b" id="q21">
+            <p>21. ¿Quién indica en qué habitaciones concretas se han colocado las atenciones especiales o camas supletorias?</p>
+            <div class="options">
+                <label><input type="radio" name="p21" value="a"> a) El recepcionista de tarde.</label>
+                <label><input type="radio" name="p21" value="b"> b) La gobernanta.</label>
+                <label><input type="radio" name="p21" value="c"> c) El director del hotel.</label>
+                <label><input type="radio" name="p21" value="d"> d) El jefe de mantenimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La gobernanta es quien indica a recepción en qué habitaciones específicas se han montado las cunas, atenciones o supletorias[cite: 5].</div>
+        </div>
+
+        <!-- P22 -->
+        <div class="question" data-answer="b" id="q22">
+            <p>22. ¿Por qué se comprueba el listado de habitaciones o rack junto con la gobernanta por la mañana?</p>
+            <div class="options">
+                <label><input type="radio" name="p22" value="a"> a) Para subir las maletas de las salidas.</label>
+                <label><input type="radio" name="p22" value="b"> b) Para comprobar que las habitaciones estén libres y limpias para asignarlas o entregarlas a los primeros clientes.</label>
+                <label><input type="radio" name="p22" value="c"> c) Para cambiar las cerraduras de las puertas.</label>
+                <label><input type="radio" name="p22" value="d"> d) Para auditar el gasto de electricidad del edificio.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se comprueba el rack con gobernanta para verificar qué habitaciones están libres y limpias para asignarlas o entregarlas a primeras llegadas[cite: 5].</div>
+        </div>
+
+        <!-- P23 -->
+        <div class="question" data-answer="a" id="q23">
+            <p>23. ¿Cuál es el marco horario habitual dentro del turno de mañana en el que el recepcionista va realizando el check-out de los clientes?</p>
+            <div class="options">
+                <label><input type="radio" name="p23" value="a"> a) Desde las 07:00 hasta las 12:00 del mediodía.</label>
+                <label><input type="radio" name="p23" value="b"> b) De 10:00 a 14:00 horas.</label>
+                <label><input type="radio" name="p23" value="c"> c) De 08:00 a 15:00 horas.</label>
+                <label><input type="radio" name="p23" value="d"> d) De 12:00 a 13:00 horas exclusivamente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Desde el inicio del turno de mañana (07:00) hasta la hora límite estándar (12:00) el recepcionista efectúa los check-out[cite: 5].</div>
+        </div>
+
+        <!-- P24 -->
+        <div class="question" data-answer="b" id="q24">
+            <p>24. ¿Qué excepción existe en la regla de cobrar todos los cargos al cliente antes de realizar el check-out?</p>
+            <div class="options">
+                <label><input type="radio" name="p24" value="a"> a) Clientes que paguen con tarjeta de crédito extranjera.</label>
+                <label><input type="radio" name="p24" value="b"> b) Clientes de empresa a crédito o de agencia con bono de servicio.</label>
+                <label><input type="radio" name="p24" value="c"> c) Clientes que se alojan más de 5 noches.</label>
+                <label><input type="radio" name="p24" value="d"> d) Clientes alojados en habitaciones individuales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se deben cobrar todos los cargos de la cuenta salvo si el cliente es de empresa a crédito o de agencia con bono de servicio[cite: 5].</div>
+        </div>
+
+        <!-- P25 -->
+        <div class="question" data-answer="b" id="q25">
+            <p>25. En la salida de un cliente con bono de servicio de agencia, ¿qué facturas es necesario emitir?</p>
+            <div class="options">
+                <label><input type="radio" name="p25" value="a"> a) Ninguna, solo se le firma el bono.</label>
+                <label><input type="radio" name="p25" value="b"> b) Tanto la factura de la agencia como la del cliente (por los cargos no incluidos).</label>
+                <label><input type="radio" name="p25" value="c"> c) Una única factura cargada a la caja general.</label>
+                <label><input type="radio" name="p25" value="d"> d) Tres facturas: agencia, cliente y restaurante.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Para dar salida a un cliente con bono es preciso emitir tanto la factura de la agencia como la factura del cliente (por extras)[cite: 5].</div>
+        </div>
+
+        <!-- P26 -->
+        <div class="question" data-answer="b" id="q26">
+            <p>26. En el caso de un cliente de empresa a crédito en el momento de la salida, ¿qué requisito documental se exige obligatoriamente?</p>
+            <div class="options">
+                <label><input type="radio" name="p26" value="a"> a) Que deje un depósito en efectivo equivalente al 50%.</label>
+                <label><input type="radio" name="p26" value="b"> b) Que firme la factura.</label>
+                <label><input type="radio" name="p26" value="c"> c) Que entregue su pasaporte original hasta el pago de la empresa.</label>
+                <label><input type="radio" name="p26" value="d"> d) Que rellene una nueva tarjeta de registro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la salida de un cliente de empresa a crédito es requisito imprescindible que el cliente firme la factura[cite: 5].</div>
+        </div>
+
+        <!-- P27 -->
+        <div class="question" data-answer="b" id="q27">
+            <p>27. Antes de cobrar la factura a un cliente en salida con el servicio de desayuno aún abierto, ¿qué acción debe realizar recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p27" value="a"> a) Preguntar a mantenimiento si el aire acondicionado funcionó.</label>
+                <label><input type="radio" name="p27" value="b"> b) Ponerse en contacto con el restaurante para conocer si ha desayunado e incluir el cargo.</label>
+                <label><input type="radio" name="p27" value="c"> c) Obligar al cliente a consumir el desayuno antes de darle la factura.</label>
+                <label><input type="radio" name="p27" value="d"> d) Bloquear la tarjeta de crédito de forma preventiva.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Recepción contacta con el restaurante para verificar si el cliente consumió el desayuno si no lo tenía incluido en la reserva para añadir el cargo[cite: 5].</div>
+        </div>
+
+        <!-- P28 -->
+        <div class="question" data-answer="b" id="q28">
+            <p>28. Si un cliente está consumiendo el desayuno sin tenerlo incluido y tiene salida en el día pero no ha pasado por recepción, ¿qué hace el restaurante?</p>
+            <div class="options">
+                <label><input type="radio" name="p28" value="a"> a) Le retiene el equipaje en la mesa.</label>
+                <label><input type="radio" name="p28" value="b"> b) Informa a recepción para que añadan el cargo a la cuenta antes de la salida.</label>
+                <label><input type="radio" name="p28" value="c"> c) Le exige una fianza en metálico en la puerta del comedor.</label>
+                <label><input type="radio" name="p28" value="d"> d) Emite una factura a crédito enviada a la policía.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El restaurante avisa a recepción de que el cliente está desayunando sin tenerlo incluido para que añadan el cargo a la cuenta pendiente[cite: 5].</div>
+        </div>
+
+        <!-- P29 -->
+        <div class="question" data-answer="c" id="q29">
+            <p>29. ¿Cuál es la hora máxima estándar establecida para que un cliente abandone la habitación el día de salida?</p>
+            <div class="options">
+                <label><input type="radio" name="p29" value="a"> a) Las 10:00 de la mañana.</label>
+                <label><input type="radio" name="p29" value="b"> b) Las 14:00 horas.</label>
+                <label><input type="radio" name="p29" value="c"> c) Las 12:00 del mediodía.</label>
+                <label><input type="radio" name="p29" value="d"> d) Las 11:00 de la mañana.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las 12:00 del mediodía es la hora máxima fijada estándar para abandonar la habitación[cite: 5].</div>
+        </div>
+
+        <!-- P30 -->
+        <div class="question" data-answer="b" id="q30">
+            <p>30. A las 12:00 del mediodía, si un cliente de salida no ha pasado por recepción ni responde al teléfono de la habitación, ¿a quién se informa?</p>
+            <div class="options">
+                <label><input type="radio" name="p30" value="a"> a) A la Policía Nacional.</label>
+                <label><input type="radio" name="p30" value="b"> b) Al departamento de pisos para que compruebe si permanece dentro o se ha marchado.</label>
+                <label><input type="radio" name="p30" value="c"> c) Al director general para proceder a la demanda.</label>
+                <label><input type="radio" name="p30" value="d"> d) Al departamento de reservas para que le facture dos noches extra.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> A las 12:00, tras llamar por teléfono sin respuesta, se informa a pisos para que envíe a alguien a comprobar físicamente la habitación[cite: 5].</div>
+        </div>
+
+        <!-- P31 -->
+        <div class="question" data-answer="a" id="q31">
+            <p>31. Si el personal de pisos comprueba que el cliente está dentro de la habitación a las 12:00, ¿cómo procede recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p31" value="a"> a) Vuelve a llamar por teléfono para informarle que debe abandonar la habitación o prolongar la estancia.</label>
+                <label><input type="radio" name="p31" value="b"> b) Sube a la habitación a desalojarlo inmediatamente.</label>
+                <label><input type="radio" name="p31" value="c"> c) Le carga un 200% de penalización en la tarjeta sin avisarle.</label>
+                <label><input type="radio" name="p31" value="d"> d) Desconecta la luz de la habitación desde el cuadro general.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al confirmar pisos que está dentro, recepción le llama por teléfono para indicarle que debe abandonar el cuarto o prolongar la estancia[cite: 5].</div>
+        </div>
+
+        <!-- P32 -->
+        <div class="question" data-answer="a" id="q32">
+            <p>32. Si se prolonga la estancia de un cliente a las 12:00, ¿qué cambio operativo reporta recepción al departamento de pisos?</p>
+            <div class="options">
+                <label><input type="radio" name="p32" value="a"> a) Que la habitación pasa de ser una salida a ser una entrada.</label>
+                <label><input type="radio" name="p32" value="b"> b) Que la habitación debe ser clausurada por mantenimiento.</label>
+                <label><input type="radio" name="p32" value="c"> c) Que la habitación no requiere limpieza en 48 horas.</label>
+                <label><input type="radio" name="p32" value="d"> d) Que pasa a ser una habitación de uso del personal.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si decide prolongar la estancia, debe avisarse a pisos porque la habitación pasa técnicamente de ser una salida a ser una entrada[cite: 5].</div>
+        </div>
+
+        <!-- P33 -->
+        <div class="question" data-answer="b" id="q33">
+            <p>33. Si el cliente no está en la habitación a las 12:00 pero sus pertenencias siguen dentro y no tiene nueva reserva a su nombre, ¿qué medida toma recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p33" value="a"> a) Se sacan las pertenencias al pasillo.</label>
+                <label><input type="radio" name="p33" value="b"> b) Se le prolonga la estancia automáticamente bloqueando su llave para forzarlo a pasar por recepción.</label>
+                <label><input type="radio" name="p33" value="c"> c) Se regala la habitación a un cliente walk-in.</label>
+                <label><input type="radio" name="p33" value="d"> d) Se subastan sus pertenencias para cubrir el coste.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si no está dentro pero hay pertenencias y no tiene nueva reserva, se le prolonga estancia y se le bloquea la llave para forzar su paso por mostrador[cite: 5].</div>
+        </div>
+
+        <!-- P34 -->
+        <div class="question" data-answer="b" id="q34">
+            <p>34. ¿Qué debe preguntar el recepcionista al cliente inmediatamente antes de cobrarle la factura final en el check-out?</p>
+            <div class="options">
+                <label><input type="radio" name="p34" value="a"> a) Si le ha gustado la decoración del hall.</label>
+                <label><input type="radio" name="p34" value="b"> b) Si ha consumido algo del minibar.</label>
+                <label><input type="radio" name="p34" value="c"> c) Cuánto dinero lleva en efectivo en la cartera.</label>
+                <label><input type="radio" name="p34" value="d"> d) A qué hora desembarca su vuelo de regreso.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Antes de cobrar la factura se debe preguntar siempre al cliente si ha consumido algo del minibar para agregarlo al total[cite: 5].</div>
+        </div>
+
+        <!-- P35 -->
+        <div class="question" data-answer="b" id="q35">
+            <p>35. ¿En qué consiste exactamente el proceso de "prerregistro"?</p>
+            <div class="options">
+                <label><input type="radio" name="p35" value="a"> a) En cobrar el 100% de la factura tres días antes de la llegada.</label>
+                <label><input type="radio" name="p35" value="b"> b) En rellenar todos los datos posibles de la tarjeta de registro del cliente previa a su llegada.</label>
+                <label><input type="radio" name="p35" value="c"> c) En enviar la ficha policial antes de que el cliente haya reservado.</label>
+                <label><input type="radio" name="p35" value="d"> d) En inspeccionar la limpieza de la habitación antes que la gobernanta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El prerregistro consiste en rellenar con antelación todos los datos posibles de la tarjeta de registro con la información disponible[cite: 5].</div>
+        </div>
+
+        <!-- P36 -->
+        <div class="question" data-answer="b" id="q36">
+            <p>36. Además de los datos de la tarjeta de registro, ¿qué otra gestión se puede adelantar durante el prerregistro?</p>
+            <div class="options">
+                <label><input type="radio" name="p36" value="a"> a) La facturación del servicio de lavandería.</label>
+                <label><input type="radio" name="p36" value="b"> b) La configuración de la llave de la habitación asignada.</label>
+                <label><input type="radio" name="p36" value="c"> c) El cobro del impuesto turístico de la semana siguiente.</label>
+                <label><input type="radio" name="p36" value="d"> d) El pedido del desayuno a la carta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Junto a la tarjeta de registro, en el prerregistro también se puede dejar configurada la tarjeta/llave de la habitación asignada[cite: 5].</div>
+        </div>
+
+        <!-- P37 -->
+        <div class="question" data-answer="c" id="q37">
+            <p>37. ¿A partir de qué hora se suele efectuar con carácter general la entrada (check-in) del cliente al establecimiento?</p>
+            <div class="options">
+                <label><input type="radio" name="p37" value="a"> a) A partir de las 08:00 AM.</label>
+                <label><input type="radio" name="p37" value="b"> b) A partir de las 15:00 horas exclusivamente.</label>
+                <label><input type="radio" name="p37" value="c"> c) A partir de las 12:00 de la mañana (pudiendo variar según condiciones del hotel).</label>
+                <label><input type="radio" name="p37" value="d"> d) A partir de las 18:00 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Por regla general la entrada se efectúa a partir de las 12:00 de la mañana, aunque depende de las condiciones de cada hotel[cite: 5].</div>
+        </div>
+
+        <!-- P38 -->
+        <div class="question" data-answer="b" id="q38">
+            <p>38. ¿Para qué se solicita obligatoriamente la documentación al cliente durante el check-in?</p>
+            <div class="options">
+                <label><input type="radio" name="p38" value="a"> a) Para verificar su saldo bancario en el datáfono.</label>
+                <label><input type="radio" name="p38" value="b"> b) Para introducir sus datos en la base de datos, rellenar el kardex y elaborar la ficha de policía.</label>
+                <label><input type="radio" name="p38" value="c"> c) Para enviar sus fotos a la agencia de viajes.</label>
+                <label><input type="radio" name="p38" value="d"> d) Para tramitar un seguro de viaje obligatorio del establecimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se exige la documentación para introducir datos en el sistema, alimentar el kardex y cumplimentar la ficha de policía[cite: 5].</div>
+        </div>
+
+        <!-- P39 -->
+        <div class="question" data-answer="c" id="q39">
+            <p>39. ¿Con qué frecuencia se envía la ficha de policía con los datos de las entradas registradas?</p>
+            <div class="options">
+                <label><input type="radio" name="p39" value="a"> a) Una vez a la semana los domingos.</label>
+                <label><input type="radio" name="p39" value="b"> b) Cada vez que se acumulan 50 clientes.</label>
+                <label><input type="radio" name="p39" value="c"> c) Todas las noches.</label>
+                <label><input type="radio" name="p39" value="d"> d) Cada tres días laborables.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La ficha de policía se envía todas las noches con las entradas registradas durante el día[cite: 5].</div>
+        </div>
+
+        <!-- P40 -->
+        <div class="question" data-answer="b" id="q40">
+            <p>40. ¿Qué se ofrece al cliente cuando llega al hotel pero su habitación aún no está lista o limpia?</p>
+            <div class="options">
+                <label><input type="radio" name="p40" value="a"> a) Una compensación económica inmediata en metálico.</label>
+                <label><input type="radio" name="p40" value="b"> b) La posibilidad de dejar sus maletas en el maletero / consigna gestionado por recepción.</label>
+                <label><input type="radio" name="p40" value="c"> c) Un descuento del 50% en la tarifa de la habitación.</label>
+                <label><input type="radio" name="p40" value="d"> d) El traslado gratuito a otro establecimiento de la competencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si la habitación no está lista a la llegada, recepción gestiona la custodia de las maletas en la consigna/maletero[cite: 5].</div>
+        </div>
+
+        <!-- P41 -->
+        <div class="question" data-answer="b" id="q41">
+            <p>41. ¿En qué consiste el servicio de "Late check-out"?</p>
+            <div class="options">
+                <label><input type="radio" name="p41" value="a"> a) En hacer el registro de entrada a medianoche.</label>
+                <label><input type="radio" name="p41" value="b"> b) En una salida tardía que permite permanecer en la habitación hasta las 16:00 (u otra hora acordada) como servicio adicional.</label>
+                <label><input type="radio" name="p41" value="c"> c) En cobrar la factura de la habitación una semana después de la salida.</label>
+                <label><input type="radio" name="p41" value="d"> d) En dar de baja al cliente en la base de datos sin emitir factura.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Late check-out es la salida tardía que permite al cliente quedarse en la habitación hasta más tarde (ej. 16:00 h) como servicio adicional[cite: 5].</div>
+        </div>
+
+        <!-- P42 -->
+        <div class="question" data-answer="b" id="q42">
+            <p>42. ¿Qué turno realiza habitualmente el cobro y cierre de un "Late check-out"?</p>
+            <div class="options">
+                <label><input type="radio" name="p42" value="a"> a) El turno de mañana.</label>
+                <label><input type="radio" name="p42" value="b"> b) El turno de tarde.</label>
+                <label><input type="radio" name="p42" value="c"> c) El turno de noche.</label>
+                <label><input type="radio" name="p42" value="d"> d) El turno intermedio de auditoría.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al realizarse la salida después de las 15:00 horas, el late check-out es gestionado y cobrado por el turno de tarde[cite: 5].</div>
+        </div>
+
+        <!-- P43 -->
+        <div class="question" data-answer="b" id="q43">
+            <p>43. Cuando se realiza el check-out de una salida tardía (late check-out) en el turno de tarde, ¿qué aviso debe dar recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p43" value="a"> a) Avisar a administración para sancionar al cliente.</label>
+                <label><input type="radio" name="p43" value="b"> b) Comunicar al departamento de pisos que la habitación ha quedado libre y puede limpiarse.</label>
+                <label><input type="radio" name="p43" value="c"> c) Avisar a la policía de que el cliente abandona el municipio.</label>
+                <label><input type="radio" name="p43" value="d"> d) Informar al jefe de mantenimiento para que pinte la estancia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Una vez cobrado el late check-out, recepción debe avisar a pisos de que la habitación ha quedado vacía y se puede proceder a su limpieza[cite: 5].</div>
+        </div>
+
+        <!-- P44 -->
+        <div class="question" data-answer="b" id="q44">
+            <p>44. ¿Qué ocurre con la información sobre tarjetas "No molestar" o "Cliente solicita no hacerse la habitación" que recoge pisos?</p>
+            <div class="options">
+                <label><input type="radio" name="p44" value="a"> a) Se destruye al final de la jornada de mañana.</label>
+                <label><input type="radio" name="p44" value="b"> b) Se pasa a recepción para poder responder adecuadamente si el cliente baja a quejarse.</label>
+                <label><input type="radio" name="p44" value="c"> c) Se envía por burofax al cliente al día siguiente.</label>
+                <label><input type="radio" name="p44" value="d"> d) Se anota en la ficha policial.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Pisos informa de las tarjetas "No molestar" a recepción para que el recepcionista pueda justificar al cliente por qué no se limpió si este se queja[cite: 5].</div>
+        </div>
+
+        <!-- P45 -->
+        <div class="question" data-answer="b" id="q45">
+            <p>45. ¿Cómo gestiona recepción las averías no urgentes detectadas por las camareras de pisos?</p>
+            <div class="options">
+                <label><input type="radio" name="p45" value="a"> a) El recepcionista sube a repararlas personalmente al final del turno.</label>
+                <label><input type="radio" name="p45" value="b"> b) Gobernanta entrega el listado a recepción y esta emite un parte de averías para mantenimiento.</label>
+                <label><input type="radio" name="p45" value="c"> c) Se descuenta el coste de la avería de la nómina de la camarera.</label>
+                <label><input type="radio" name="p45" value="d"> d) Se le cobra un suplemento al cliente alojado en la habitación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Gobernanta entrega a recepción el listado de averías no urgentes y recepción redacta el parte de averías para mantenimiento[cite: 5].</div>
+        </div>
+
+        <!-- P46 -->
+        <div class="question" data-answer="b" id="q46">
+            <p>46. ¿Qué debe reconfirmar el recepcionista del turno de tarde con el cliente en el momento de realizar el Check-in?</p>
+            <div class="options">
+                <label><input type="radio" name="p46" value="a"> a) La marca y modelo de su vehículo.</label>
+                <label><input type="radio" name="p46" value="b"> b) Los datos de su reserva por si hubiera algún error.</label>
+                <label><input type="radio" name="p46" value="c"> c) Su preferencia política y religiosa.</label>
+                <label><input type="radio" name="p46" value="d"> d) El salario bruto anual del cliente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En el check-in de tarde se reconfirman los datos con el cliente para detectar y subsanar posibles errores en la reserva[cite: 5].</div>
+        </div>
+
+        <!-- P47 -->
+        <div class="question" data-answer="b" id="q47">
+            <p>47. ¿Quién transmite a recepción las notas de consumos del minibar y los gastos de lavandería para su cargo manual?</p>
+            <div class="options">
+                <label><input type="radio" name="p47" value="a"> a) El departamento de restauración.</label>
+                <label><input type="radio" name="p47" value="b"> b) La gobernanta / departamento de pisos.</label>
+                <label><input type="radio" name="p47" value="c"> c) El departamento de administración.</label>
+                <label><input type="radio" name="p47" value="d"> d) Los mozos de equipaje.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La gobernanta pasa a recepción los gastos de lavandería y minibares consumidos para que el recepcionista ejecute el cargo manual[cite: 5].</div>
+        </div>
+
+        <!-- P48 -->
+        <div class="question" data-answer="b" id="q48">
+            <p>48. ¿Cómo sabe el cliente el coste del servicio de lavandería que va a contratar?</p>
+            <div class="options">
+                <label><input type="radio" name="p48" value="a"> a) Preguntando obligatoriamente al director en recepción.</label>
+                <label><input type="radio" name="p48" value="b"> b) Porque dispone de un listado de precios en la habitación.</label>
+                <label><input type="radio" name="p48" value="c"> c) Se enterará de forma sorpresiva al pagar el check-out.</label>
+                <label><input type="radio" name="p48" value="d"> d) Aparece publicado exclusivamente en la web del Ayuntamiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El cliente conoce el coste del servicio de lavandería porque dispone de un listado detallado de precios en su habitación[cite: 5].</div>
+        </div>
+
+        <!-- P49 -->
+        <div class="question" data-answer="b" id="q49">
+            <p>49. Si un cliente solicita un cambio de habitación tras haber subido a la asignada originalmente, ¿en qué estado debe quedar la habitación inicial en el PMS?</p>
+            <div class="options">
+                <label><input type="radio" name="p49" value="a"> a) Libre y limpia (CL).</label>
+                <label><input type="radio" name="p49" value="b"> b) Vacía pero sucia (DI).</label>
+                <label><input type="radio" name="p49" value="c"> c) Fuera de servicio permanentemente.</label>
+                <label><input type="radio" name="p49" value="d"> d) Inspeccionada (IP).</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si el cliente llegó a subir a la primera habitación, al cambiarlo debe marcarse en el sistema como vacía pero sucia (DI) para que pisos la repase[cite: 5].</div>
+        </div>
+
+        <!-- P50 -->
+        <div class="question" data-answer="a" id="q50">
+            <p>50. ¿Por qué es fundamental la labor de atención al cliente y comunicación del recepcionista de tarde?</p>
+            <div class="options">
+                <label><input type="radio" name="p50" value="a"> a) Para conseguir la fidelización del cliente hacia el establecimiento o la cadena.</label>
+                <label><input type="radio" name="p50" value="b"> b) Para vender excursiones ilegales fuera de nómina.</label>
+                <label><input type="radio" name="p50" value="c"> c) Para convencer al cliente de que no consuma en el restaurante.</label>
+                <label><input type="radio" name="p50" value="d"> d) Para evitar la emisión de facturas oficiales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El trato personalizado y las técnicas de atención al cliente buscan conseguir la fidelización del huésped hacia el hotel o la cadena[cite: 5].</div>
+        </div>
+
+        <!-- P51 -->
+        <div class="question" data-answer="b" id="q51">
+            <p>51. Durante las operaciones de cambio de moneda extranjera en recepción, ¿qué documentos deben cumplimentarse?</p>
+            <div class="options">
+                <label><input type="radio" name="p51" value="a"> a) Las facturas proforma del Tour Operador.</label>
+                <label><input type="radio" name="p51" value="b"> b) Los documentos exigidos por el Banco de España.</label>
+                <label><input type="radio" name="p51" value="c"> c) Los impresos de la AEAT sobre IRPF.</label>
+                <label><input type="radio" name="p51" value="d"> d) Los vales de despensa del personal de cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al realizar cambio de moneda extranjera es obligatorio cumplimentar la documentación oficial exigida por el Banco de España[cite: 5].</div>
+        </div>
+
+        <!-- P52 -->
+        <div class="question" data-answer="a" id="q52">
+            <p>52. ¿Por qué es muy recomendable que el recepcionista de noche imprima un listado de llegadas pendientes en papel antes de iniciar el cierre de día?</p>
+            <div class="options">
+                <label><input type="radio" name="p52" value="a"> a) Porque durante el proceso de cierre no podrá consultar el sistema ni las habitaciones asignadas si llega un cliente.</label>
+                <label><input type="radio" name="p52" value="b"> b) Para enviarlo por fax a la policía a medianoche.</label>
+                <label><input type="radio" name="p52" value="c"> c) Porque el ordenador se apaga y destruye los datos de la jornada.</label>
+                <label><input type="radio" name="p52" value="d"> d) Para entregarlo firmado a la gobernanta del turno de noche.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se saca en papel porque durante el proceso informático de cierre de día el sistema no permite consultar reservas ni habitaciones[cite: 5].</div>
+        </div>
+
+        <!-- P53 -->
+        <div class="question" data-answer="b" id="q53">
+            <p>53. Si un cliente llega por la noche ANTES de que el recepcionista efectúe el cierre del día, ¿cómo se realiza el check-in?</p>
+            <div class="options">
+                <label><input type="radio" name="p53" value="a"> a) Se registra como un day use obligatoriamente.</label>
+                <label><input type="radio" name="p53" value="b"> b) Se hace la entrada normal en el sistema y al cerrar el día se cargará automáticamente su estancia.</label>
+                <label><input type="radio" name="p53" value="c"> c) Se le cobra un recargo nocturno del 50%.</label>
+                <label><input type="radio" name="p53" value="d"> d) Se le obliga a esperar hasta las 07:00 AM para ingresar al sistema.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si el día no se ha cerrado, el check-in se hace normal y los cargos de la reserva los aplicará automáticamente el sistema al cerrar la jornada[cite: 5].</div>
+        </div>
+
+        <!-- P54 -->
+        <div class="question" data-answer="b" id="q54">
+            <p>54. Si un cliente llega a las 04:00 AM para una estancia prevista para la noche anterior, pero el sistema ya HA CERRADO el día e iniciado el nuevo: ¿En qué estado estará la reserva?</p>
+            <div class="options">
+                <label><input type="radio" name="p54" value="a"> a) Cancelada por el cliente.</label>
+                <label><input type="radio" name="p54" value="b"> b) Como No show.</label>
+                <label><input type="radio" name="p54" value="c"> c) Como salida realizada.</label>
+                <label><input type="radio" name="p54" value="d"> d) En estado inspeccionada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al haber cerrado el día anterior, la reserva no presentada en su momento pasa automáticamente al estado de No show[cite: 5].</div>
+        </div>
+
+        <!-- P55 -->
+        <div class="question" data-answer="b" id="q55">
+            <p>55. ¿Bajo qué modalidad técnica de registro debe procesar el recepcionista de noche a un cliente que entra tras haberse cerrado el día en el PMS?</p>
+            <div class="options">
+                <label><input type="radio" name="p55" value="a"> a) Como reserva de grupo.</label>
+                <label><input type="radio" name="p55" value="b"> b) Como "Day use" (uso día).</label>
+                <label><input type="radio" name="p55" value="c"> c) Como paquete de agencia a crédito.</label>
+                <label><input type="radio" name="p55" value="d"> d) Como cliente VIP exento de registro.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al estar el día cerrado, el sistema no permite hacer un check-in de una fecha pasada, por lo que se registra bajo la modalidad "Day use" (uso día)[cite: 5].</div>
+        </div>
+
+        <!-- P56 -->
+        <div class="question" data-answer="b" id="q56">
+            <p>56. Cuando un cliente entra tras el cierre del día y es registrado como "Day use", ¿cómo debe cargarse el importe de la primera habitación?</p>
+            <div class="options">
+                <label><input type="radio" name="p56" value="a"> a) Se carga de forma automática por el PMS al mediodía.</label>
+                <label><input type="radio" name="p56" value="b"> b) Cargar manualmente en la cuenta del cliente el importe de la habitación.</label>
+                <label><input type="radio" name="p56" value="c"> c) No se puede cobrar por normativa legal.</label>
+                <label><input type="radio" name="p56" value="d"> d) Se transfiere a la cuenta de la gobernanta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En los registros tras el cierre (day use), la primera noche debe cargarse manualmente en la cuenta del cliente por el recepcionista[cite: 5].</div>
+        </div>
+
+        <!-- P57 -->
+        <div class="question" data-answer="b" id="q57">
+            <p>57. ¿En la producción de qué día se contabiliza una reserva registrada como "Day use" tras el cierre nocturno?</p>
+            <div class="options">
+                <label><input type="radio" name="p57" value="a"> a) En la producción del día anterior.</label>
+                <label><input type="radio" name="p57" value="b"> b) En la producción del día siguiente.</label>
+                <label><input type="radio" name="p57" value="c"> c) No computa en la producción contable.</label>
+                <label><input type="radio" name="p57" value="d"> d) En la facturación anual del ejercicio anterior.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al registrarse con la fecha del nuevo día abierto, esta reserva computa en la producción contable del día siguiente[cite: 5].</div>
+        </div>
+
+        <!-- P58 -->
+        <div class="question" data-answer="b" id="q58">
+            <p>58. En restaurantes o cafeterías del hotel que NO disponen de TPV conectado al PMS, ¿quién realiza el cargo de los consumos?</p>
+            <div class="options">
+                <label><input type="radio" name="p58" value="a"> a) El camarero mediante un vale en papel enviado por correo.</label>
+                <label><input type="radio" name="p58" value="b"> b) El recepcionista de noche realizando los cargos manuales antes de cerrar el día.</label>
+                <label><input type="radio" name="p58" value="c"> c) El director financiero a mes vencido.</label>
+                <label><input type="radio" name="p58" value="d"> d) El cliente de forma directa al hacer el checkout obligatoriamente en efectivo.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Sin TPV en restauración, el recepcionista de noche debe cargar manualmente los consumos en las cuentas de los clientes antes de cerrar el día[cite: 5].</div>
+        </div>
+
+        <!-- P59 -->
+        <div class="question" data-answer="b" id="q59">
+            <p>59. Si el restaurante DISPONE de TPV integrado con el software de recepción, ¿cómo se efectúa el cargo a la habitación?</p>
+            <div class="options">
+                <label><input type="radio" name="p59" value="a"> a) Mediante un proceso manual del nocturno.</label>
+                <label><input type="radio" name="p59" value="b"> b) Es un cargo automático desde el restaurante o cafetería a la habitación del cliente.</label>
+                <label><input type="radio" name="p59" value="c"> c) Se emite una letra de cambio.</label>
+                <label><input type="radio" name="p59" value="d"> d) Requiere la firma del recepcionista de mañana.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si existe TPV, el cargo se transfiere de forma automática desde la caja del restaurante a la cuenta de la habitación del cliente[cite: 5].</div>
+        </div>
+
+        <!-- P60 -->
+        <div class="question" data-answer="b" id="q60">
+            <p>60. ¿Qué comprobación debe realizar el recepcionista de noche sobre las facturas de agencia cerradas a crédito?</p>
+            <div class="options">
+                <label><input type="radio" name="p60" value="a"> a) Que se hayan cobrado en efectivo en recepción.</label>
+                <label><input type="radio" name="p60" value="b"> b) Que estén correctamente emitidas, con importes correctos y que tengan adjuntado el bono de la agencia.</label>
+                <label><input type="radio" name="p60" value="c"> c) Que el cliente haya dejado una propina del 10%.</label>
+                <label><input type="radio" name="p60" value="d"> d) Que se hayan enviado copia a los periódicos locales.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El nocturno comprueba que las facturas a crédito de agencias tengan los importes correctos y adjunten el bono correspondiente[cite: 5].</div>
+        </div>
+
+        <!-- P61 -->
+        <div class="question" data-answer="b" id="q61">
+            <p>61. ¿Qué es técnicamente la "Auditoría Nocturna" en un hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p61" value="a"> a) La inspección de limpieza de las cocinas a medianoche.</label>
+                <label><input type="radio" name="p61" value="b"> b) La función de comprobar el registro de las cuentas de los clientes para llevar el control de la producción del hotel.</label>
+                <label><input type="radio" name="p61" value="c"> c) La revisión del fichaje del personal de recepción.</label>
+                <label><input type="radio" name="p61" value="d"> d) El recuento del material de papelería en la oficina general.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La auditoría nocturna es la función de comprobar el registro de las cuentas de clientes para controlar la producción general del hotel[cite: 5].</div>
+        </div>
+
+        <!-- P62 -->
+        <div class="question" data-answer="b" id="q62">
+            <p>62. Dentro de la auditoría nocturna, ¿qué se debe comprobar respecto a las tarifas asignadas a los clientes?</p>
+            <div class="options">
+                <label><input type="radio" name="p62" value="a"> a) Que todas las tarifas hayan subido un 20% respecto a la mañana.</label>
+                <label><input type="radio" name="p62" value="b"> b) Comprobar las tarifas de los clientes y que sean las correctas según la habitación ocupada y el tipo de reserva.</label>
+                <label><input type="radio" name="p62" value="c"> c) Que todos los clientes paguen exactamente el mismo precio independientemente del contrato.</label>
+                <label><input type="radio" name="p62" value="d"> d) Que no existan tarifas en moneda extranjera.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Una tarea clave de la auditoría es comprobar que las tarifas aplicadas coincidan exactamente con la habitación ocupada y el contrato de reserva[cite: 5].</div>
+        </div>
+
+        <!-- P63 -->
+        <div class="question" data-answer="b" id="q63">
+            <p>63. ¿Qué ocurre de forma automática en el PMS cuando se ejecuta el cierre de día tras la auditoría nocturna?</p>
+            <div class="options">
+                <label><input type="radio" name="p63" value="a"> a) Se apaga la centralita telefónica hasta las 07:00 AM.</label>
+                <label><input type="radio" name="p63" value="b"> b) Se produce el cargo automático de las habitaciones y servicios incluidos en las reservas (ej. alojamiento y desayuno).</label>
+                <label><input type="radio" name="p63" value="c"> c) Se imprimen todas las tarjetas de registro del mes.</label>
+                <label><input type="radio" name="p63" value="d"> d) Se eliminan los registros de clientes con reservas futuras.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al cerrar el día, el PMS postea automáticamente el cargo de habitación y los servicios incluidos (ej. alojamiento y desayuno)[cite: 5].</div>
+        </div>
+
+        <!-- P64 -->
+        <div class="question" data-answer="b" id="q64">
+            <p>64. Si una reserva consta únicamente como "Alojamiento", ¿qué cargará el sistema automáticamente durante el cierre del día?</p>
+            <div class="options">
+                <label><input type="radio" name="p64" value="a"> a) El alojamiento y el menú del almuerzo.</label>
+                <label><input type="radio" name="p64" value="b"> b) Solamente la habitación.</label>
+                <label><input type="radio" name="p64" value="c"> c) La habitación y el servicio de lavandería estándar.</label>
+                <label><input type="radio" name="p64" value="d"> d) El minibar y el parking.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Si en la reserva solo consta alojamiento, el proceso de cierre nocturno solo cargará de forma automática el importe de la habitación[cite: 5].</div>
+        </div>
+
+        <!-- P65 -->
+        <div class="question" data-answer="b" id="q65">
+            <p>65. Tras finalizar el cierre del día, ¿qué cambio de estado informático se produce en el sistema?</p>
+            <div class="options">
+                <label><input type="radio" name="p65" value="a"> a) Se bloquea el PMS hasta la llegada del director.</label>
+                <label><input type="radio" name="p65" value="b"> b) Se guardan todos los registros y cargos en cada cuenta de cliente y se abre el nuevo día.</label>
+                <label><input type="radio" name="p65" value="c"> c) Se formatean las bases de datos de auditoría.</label>
+                <label><input type="radio" name="p65" value="d"> d) Se emite un informe automático de despido de personal.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Finalizado el cierre, los cargos quedan consolidados en las cuentas de los clientes y el PMS queda operativo en el nuevo día[cite: 5].</div>
+        </div>
+
+        <!-- P66 -->
+        <div class="question" data-answer="b" id="q66">
+            <p>66. ¿Qué pasa con las reservas previstas para un día que finalmente no se presentaron al cerrar la jornada?</p>
+            <div class="options">
+                <label><input type="radio" name="p66" value="a"> a) Se borran del sistema sin dejar rastro.</label>
+                <label><input type="radio" name="p66" value="b"> b) Pasan automáticamente a ser denominadas "No show".</label>
+                <label><input type="radio" name="p66" value="c"> c) Se transforman en reservas de grupo.</label>
+                <label><input type="radio" name="p66" value="d"> d) Se marcan como salidas tardías.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las reservas previstas que no se presentaron pasan automáticamente al estado de "No show" al ejecutar el cierre de la jornada[cite: 5].</div>
+        </div>
+
+        <!-- P67 -->
+        <div class="question" data-answer="b" id="q67">
+            <p>67. Si una reserva que resulta en "No show" proviene de una agencia de viajes, ¿cómo se actúa según el procedimiento estándar?</p>
+            <div class="options">
+                <label><input type="radio" name="p67" value="a"> a) Se regala la reserva a la policía.</label>
+                <label><input type="radio" name="p67" value="b"> b) Se comunica a la agencia la no aparición y se aplican las políticas del hotel (normalmente cobrar mínimo la primera noche).</label>
+                <label><input type="radio" name="p67" value="c"> c) Se le prohíbe a la agencia volver a vender el hotel de por vida.</label>
+                <label><input type="radio" name="p67" value="d"> d) Se asume la pérdida y no se le informa ni factura nada a la agencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se notifica la incomparecencia a la agencia y se aplican las condiciones acordadas (frecuentemente la facturación de la primera noche)[cite: 5].</div>
+        </div>
+
+        <!-- P68 -->
+        <div class="question" data-answer="a" id="q68">
+            <p>68. ¿Para qué utilizan los hoteles el análisis de las estadísticas obtenidas en la auditoría nocturna?</p>
+            <div class="options">
+                <label><input type="radio" name="p68" value="a"> a) Para conocer la situación económica y de valoración, realizar previsiones y comparar con años anteriores.</label>
+                <label><input type="radio" name="p68" value="b"> b) Para decidir las vacaciones de las camareras de pisos.</label>
+                <label><input type="radio" name="p68" value="c"> c) Para fijar los impuestos municipales del ejercicio.</label>
+                <label><input type="radio" name="p68" value="d"> d) Para modificar la clasificación de estrellas del hotel diariamente.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las estadísticas permiten analizar el estado económico, medir la satisfacción del cliente, realizar previsiones y comparar con históricos[cite: 5].</div>
+        </div>
+
+        <!-- P69 -->
+        <div class="question" data-answer="b" id="q69">
+            <p>69. ¿Qué indicadores clave de rendimiento permiten conocer las estadísticas hoteleras?</p>
+            <div class="options">
+                <label><input type="radio" name="p69" value="a"> a) El precio de los suministros de agua y gas.</label>
+                <label><input type="radio" name="p69" value="b"> b) La media de ocupación hotelera, el precio medio de la habitación y la opinión de los clientes.</label>
+                <label><input type="radio" name="p69" value="c"> c) El coste del combustible del autobús del hotel.</label>
+                <label><input type="radio" name="p69" value="d"> d) La cantidad de jabón consumido por planta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Permiten conocer métricas fundamentales como la ocupación media, el precio medio por habitación (ADR) y la valoración del cliente[cite: 5].</div>
+        </div>
+
+        <!-- P70 -->
+        <div class="question" data-answer="b" id="q70">
+            <p>70. ¿Qué se debe hacer inmediatamente después de abrir el nuevo día en el turno de noche?</p>
+            <div class="options">
+                <label><input type="radio" name="p70" value="a"> a) Salir a hacer el descanso de la cena.</label>
+                <label><input type="radio" name="p70" value="b"> b) Revisar las llegadas previstas para el nuevo día comprobando las reservas una a una.</label>
+                <label><input type="radio" name="p70" value="c"> c) Cobrar a todas las salidas del día siguiente por adelantado.</label>
+                <label><input type="radio" name="p70" value="d"> d) Apagar los servidores de la recepción.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Con el nuevo día abierto, la primera tarea es analizar una a una las reservas del listado de llegadas previstas[cite: 5].</div>
+        </div>
+
+        <!-- P71 -->
+        <div class="question" data-answer="b" id="q71">
+            <p>71. Durante la revisión de llegadas del nuevo día, si una reserva con habitación fija asignada (ej. cliente habitual) resulta no estar libre ese día: ¿Qué debe hacer el nocturno?</p>
+            <div class="options">
+                <label><input type="radio" name="p71" value="a"> a) Cancelar la reserva del cliente habitual.</label>
+                <label><input type="radio" name="p71" value="b"> b) Desasignar la habitación para que el recepcionista de mañana la vuelva a asignar junto a la gobernanta.</label>
+                <label><input type="radio" name="p71" value="c"> c) Desalojar inmediatamente al cliente alojado en esa habitación.</label>
+                <label><input type="radio" name="p71" value="d"> d) Asignarle una habitación de otro hotel de la cadena sin avisarle.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El nocturno desasigna la habitación en el sistema para que por la mañana se reasigne conjuntamente entre recepción y gobernanta[cite: 5].</div>
+        </div>
+
+        <!-- P72 -->
+        <div class="question" data-answer="b" id="q72">
+            <p>72. ¿Qué utilidad principal tiene la impresión del "Listado de desayunos incluidos"?</p>
+            <div class="options">
+                <label><input type="radio" name="p72" value="a"> a) Para que la cocina sepa cuántos huevos comprar.</label>
+                <label><input type="radio" name="p72" value="b"> b) Para que los camareros sepan a qué clientes no cargar el desayuno (por tenerlo incluido) y a cuáles sí.</label>
+                <label><input type="radio" name="p72" value="c"> c) Para regalar bolsas de picnic a todas las salidas.</label>
+                <label><input type="radio" name="p72" value="d"> d) Para enviarlo a la inspección de sanidad.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Es un listado de control para que el personal de comedor sepa a quién no cobrar el desayuno (por estar incluido) y a quién sí[cite: 5].</div>
+        </div>
+
+        <!-- P73 -->
+        <div class="question" data-answer="b" id="q73">
+            <p>73. ¿En qué consiste la figura del "Early check-out"?</p>
+            <div class="options">
+                <label><input type="radio" name="p73" value="a"> a) En un registro de entrada antes de las 06:00 AM.</label>
+                <label><input type="radio" name="p73" value="b"> b) Cuando un cliente deja la habitación por la noche o madrugada antes de las 07:00 AM.</label>
+                <label><input type="radio" name="p73" value="c"> c) En la cancelación de una reserva con tres meses de antelación.</label>
+                <label><input type="radio" name="p73" value="d"> d) En la prolongación de la estancia hasta las 20:00 horas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Ocurre cuando el cliente abandona el hotel durante el turno de noche antes de las 07:00 AM[cite: 5].</div>
+        </div>
+
+        <!-- P74 -->
+        <div class="question" data-answer="b" id="q74">
+            <p>74. ¿Quién se encarga de realizar la salida del cliente en un "Early check-out" y en qué estado queda la habitación?</p>
+            <div class="options">
+                <label><input type="radio" name="p74" value="a"> a) El turno de tarde / queda como libre y limpia.</label>
+                <label><input type="radio" name="p74" value="b"> b) El turno de noche / la habitación queda como vacía pero sucia.</label>
+                <label><input type="radio" name="p74" value="c"> c) El jefe de mantenimiento / queda fuera de servicio.</label>
+                <label><input type="radio" name="p74" value="d"> d) La gobernanta / queda como reservada.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Lo realiza el turno de noche (haciendo el cobro y cierre de factura) y la habitación queda registrada como vacía pero sucia[cite: 5].</div>
+        </div>
+
+        <!-- P75 -->
+        <div class="question" data-answer="a" id="q75">
+            <p>75. ¿A quién se le prepara y entrega toda la documentación e informes financieros generados tras la auditoría nocturna?</p>
+            <div class="options">
+                <label><input type="radio" name="p75" value="a"> a) Al jefe de recepción o a la dirección del hotel.</label>
+                <label><input type="radio" name="p75" value="b"> b) Al departamento de animación.</label>
+                <label><input type="radio" name="p75" value="c"> c) A los guías turísticos de los grupos.</label>
+                <label><input type="radio" name="p75" value="d"> d) A la empresa externa de limpieza.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Todos los informes financieros y de gestión resultantes de la auditoría se entregan para revisión al jefe de recepción o a la dirección[cite: 5].</div>
+        </div>
+
+        <!-- P76 -->
+        <div class="question" data-answer="b" id="q76">
+            <p>76. ¿Qué caracteriza a una habitación de tipología "Individual" y cuál es la tendencia actual de los hoteles respecto a ella?</p>
+            <div class="options">
+                <label><input type="radio" name="p76" value="a"> a) Tiene 3 camas / Los hoteles disponen de muchas habitaciones individuales.</label>
+                <label><input type="radio" name="p76" value="b"> b) Dispone de una única cama individual y suele ser más pequeña; la tendencia es usar dobles de uso individual.</label>
+                <label><input type="radio" name="p76" value="c"> c) Incluye un salón independiente / Se regalan a los clientes walk-in.</label>
+                <label><input type="radio" name="p76" value="d"> d) Dispone de una cama King / Se reservan solo para el personal.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Posee una sola cama y es más pequeña; actualmente los hoteles apenas tienen individuales y usan habitaciones dobles para uso individual[cite: 5].</div>
+        </div>
+
+        <!-- P77 -->
+        <div class="question" data-answer="b" id="q77">
+            <p>77. ¿Qué es una habitación "Doble de uso individual"?</p>
+            <div class="options">
+                <label><input type="radio" name="p77" value="a"> a) Una habitación con una sola cama pequeña para dos personas.</label>
+                <label><input type="radio" name="p77" value="b"> b) Una habitación doble (con dos camas o matrimonio) en la que se aloja una sola persona.</label>
+                <label><input type="radio" name="p77" value="c"> c) Una habitación compartida entre dos desconocidos.</label>
+                <label><input type="radio" name="p77" value="d"> d) Una suite asignada a un empleado.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Es una habitación equipada con dos camas o matrimonio cuya ocupación se asigna a un único huésped[cite: 5].</div>
+        </div>
+
+        <!-- P78 -->
+        <div class="question" data-answer="b" id="q78">
+            <p>78. ¿Cuál es la capacidad máxima de ocupación de una habitación doble si se le añade una cama supletoria?</p>
+            <div class="options">
+                <label><input type="radio" name="p78" value="a"> a) Dos personas.</label>
+                <label><input type="radio" name="p78" value="b"> b) Tres personas.</label>
+                <label><input type="radio" name="p78" value="c"> c) Cuatro personas.</label>
+                <label><input type="radio" name="p78" value="d"> d) Cinco personas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al añadir una cama supletoria individual a una habitación doble, la capacidad total pasa a ser de tres personas[cite: 5].</div>
+        </div>
+
+        <!-- P79 -->
+        <div class="question" data-answer="b" id="q79">
+            <p>79. ¿Cómo se define formalmente la tipología de habitación "Twin"?</p>
+            <div class="options">
+                <label><input type="radio" name="p79" value="a"> a) Habitación para una sola persona con cama de matrimonio.</label>
+                <label><input type="radio" name="p79" value="b"> b) Habitaciones para dos personas con dos camas individuales separadas.</label>
+                <label><input type="radio" name="p79" value="c"> c) Habitación con tres camas de matrimonio.</label>
+                <label><input type="radio" name="p79" value="d"> d) Habitación conectada con la cocina.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La tipología Twin corresponde a una habitación para dos personas provista de dos camas individuales separadas[cite: 5].</div>
+        </div>
+
+        <!-- P80 -->
+        <div class="question" data-answer="b" id="q80">
+            <p>80. ¿Qué diferencia espacial y de mobiliario existe entre una "Suite" y una "Junior Suite"?</p>
+            <div class="options">
+                <label><input type="radio" name="p80" value="a"> a) La Junior Suite dispone de comedor y la Suite no.</label>
+                <label><input type="radio" name="p80" value="b"> b) La Suite dispone de sala, habitación separada y baño; la Junior es más grande que una normal pero más pequeña que la Suite y tiene una pequeña sala.</label>
+                <label><input type="radio" name="p80" value="c"> c) La Suite no tiene baño privado y la Junior Suite sí.</label>
+                <label><input type="radio" name="p80" value="d"> d) La Junior Suite es la habitación más cara y lujosa del hotel.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Suite tiene salón separado, dormitorio y baño; la Junior es un paso intermedio (más grande que la doble) con una pequeña zona de estar[cite: 5].</div>
+        </div>
+
+        <!-- P81 -->
+        <div class="question" data-answer="b" id="q81">
+            <p>81. ¿Cuál es considerada la mejor habitación del hotel, siendo la más grande y con más servicios (salón, baño, habitación e incluso comedor)?</p>
+            <div class="options">
+                <label><input type="radio" name="p81" value="a"> a) La Junior Suite.</label>
+                <label><input type="radio" name="p81" value="b"> b) La Suite Presidencial.</label>
+                <label><input type="radio" name="p81" value="c"> c) La Habitación Twin Superior.</label>
+                <label><input type="radio" name="p81" value="d"> d) La Habitación Doble de Uso Individual.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La Suite Presidencial representa la máxima categoría, siendo la más espaciosa y equipada (salón, baño, dormitorio y a veces comedor)[cite: 5].</div>
+        </div>
+
+        <!-- P82 -->
+        <div class="question" data-answer="c" id="q82">
+            <p>82. ¿Cómo se denomina a una cama de matrimonio de dimensiones consideradas "extra grandes"?</p>
+            <div class="options">
+                <label><input type="radio" name="p82" value="a"> a) Single.</label>
+                <label><input type="radio" name="p82" value="b"> b) Queen.</label>
+                <label><input type="radio" name="p82" value="c"> c) King.</label>
+                <label><input type="radio" name="p82" value="d"> d) Twin.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La denominación King se refiere a la cama de matrimonio de dimensiones extra grandes[cite: 5].</div>
+        </div>
+
+        <!-- P83 -->
+        <div class="question" data-answer="b" id="q83">
+            <p>83. ¿A qué tipo de cama corresponde la denominación estándar "Queen"?</p>
+            <div class="options">
+                <label><input type="radio" name="p83" value="a"> a) Cama individual estándar.</label>
+                <label><input type="radio" name="p83" value="b"> b) Cama de matrimonio grande.</label>
+                <label><input type="radio" name="p83" value="c"> c) Dos camas separadas de 90 cm.</label>
+                <label><input type="radio" name="p83" value="d"> d) Cama supletoria plegable.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La cama Queen se clasifica operacionalmente como una cama de matrimonio grande[cite: 5].</div>
+        </div>
+
+        <!-- P84 -->
+        <div class="question" data-answer="b" id="q84">
+            <p>84. ¿Cuál es la política tarifaria y de edad estipulada para la colocación de cunas en la habitación?</p>
+            <div class="options">
+                <label><input type="radio" name="p84" value="a"> a) Es de pago obligatorio para niños menores de 5 años.</label>
+                <label><input type="radio" name="p84" value="b"> b) Es un servicio gratuito para niños menores de dos años.</label>
+                <label><input type="radio" name="p84" value="c"> c) Cuesta el 50% de la tarifa de la habitación para niños menores de 12 años.</label>
+                <label><input type="radio" name="p84" value="d"> d) Es gratuita pero solo para niños mayores de 6 años.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La instalación de cunas para niños menores de dos años se considera un servicio completamente gratuito[cite: 5].</div>
+        </div>
+
+        <!-- P85 -->
+        <div class="question" data-answer="b" id="q85">
+            <p>85. ¿Por qué razón operativa el recepcionista debe conocer la ubicación, vistas, planta y cercanía al ascensor de las habitaciones?</p>
+            <div class="options">
+                <label><input type="radio" name="p85" value="a"> a) Para realizar las tareas de limpieza más rápido.</label>
+                <label><input type="radio" name="p85" value="b"> b) Para asignar adecuadamente la habitación según las peticiones del cliente apoyándose en el plano.</label>
+                <label><input type="radio" name="p85" value="c"> c) Para calcular la factura del agua.</label>
+                <label><input type="radio" name="p85" value="d"> d) Para explicárselo a los inspectores de policía.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El recepcionista debe conocer la disposición espacial mediante el plano para realizar una asignación idónea según los deseos del cliente[cite: 5].</div>
+        </div>
+
+        <!-- P86 -->
+        <div class="question" data-answer="b" id="q86">
+            <p>86. En un hotel con numeración estándar de habitaciones de 3 dígitos (ej. 101, 201), ¿qué representa el primer dígito?</p>
+            <div class="options">
+                <label><input type="radio" name="p86" value="a"> a) El número total de camas.</label>
+                <label><input type="radio" name="p86" value="b"> b) El número de planta en la que se localiza la habitación.</label>
+                <label><input type="radio" name="p86" value="c"> c) El precio de la tarifa en cientos de euros.</label>
+                <label><input type="radio" name="p86" value="d"> d) La categoría de la habitación.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En la numeración de 3 dígitos, la primera cifra indica la planta del edificio en la que se encuentra la habitación[cite: 5].</div>
+        </div>
+
+        <!-- P87 -->
+        <div class="question" data-answer="b" id="q87">
+            <p>87. ¿Qué indican los dos últimos dígitos en una numeración de habitación de 3 dígitos (ej. los dígitos '01' en la 101 y 201)?</p>
+            <div class="options">
+                <label><input type="radio" name="p87" value="a"> a) El número de planta.</label>
+                <label><input type="radio" name="p87" value="b"> b) Corresponden a la propia habitación dentro de la planta.</label>
+                <label><input type="radio" name="p87" value="c"> c) El número de ventanas que posee.</label>
+                <label><input type="radio" name="p87" value="d"> d) El número de noches reservadas.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Los dos últimos dígitos identifican el número específico de la habitación dentro de esa planta[cite: 5].</div>
+        </div>
+
+        <!-- P88 -->
+        <div class="question" data-answer="b" id="q88">
+            <p>88. Si la habitación 101 y la habitación 201 tienen los mismos dos últimos dígitos, ¿qué deducción física y de tamaño se extrae?</p>
+            <div class="options">
+                <label><input type="radio" name="p88" value="a"> a) Que están en el mismo pasillo una al lado de la otra.</label>
+                <label><input type="radio" name="p88" value="b"> b) Que se encuentran unas encima de otras y su tamaño tiene que ser el mismo.</label>
+                <label><input type="radio" name="p88" value="c"> c) Que una es el doble de grande que la otra.</label>
+                <label><input type="radio" name="p88" value="d"> d) Que comparten la misma puerta de acceso.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Al coincidir las dos últimas cifras (01), se deduce que están colocadas en la misma vertical y tienen idéntica estructura y superficie[cite: 5].</div>
+        </div>
+
+        <!-- P89 -->
+        <div class="question" data-answer="b" id="q89">
+            <p>89. Al momento de asignar habitaciones con baja ocupación en el hotel, ¿qué criterio de eficiencia se debe aplicar?</p>
+            <div class="options">
+                <label><input type="radio" name="p89" value="a"> a) Asignar una habitación en cada planta para repartir a la gente.</label>
+                <label><input type="radio" name="p89" value="b"> b) Intentar que todas las habitaciones asignadas sean de las mismas plantas y así poder cerrar alguna planta.</label>
+                <label><input type="radio" name="p89" value="c"> c) Asignar únicamente las habitaciones de los extremos.</label>
+                <label><input type="radio" name="p89" value="d"> d) Dejar que el cliente elija la habitación sin control del PMS.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Agrupar reservas en las mismas plantas durante periodos de baja ocupación permite cerrar plantas completas para ahorrar costes[cite: 5].</div>
+        </div>
+
+        <!-- P90 -->
+        <div class="question" data-answer="b" id="q90">
+            <p>90. ¿Cómo debe gestionarse la asignación de habitaciones cuando se trata de una reserva de grupo?</p>
+            <div class="options">
+                <label><input type="radio" name="p90" value="a"> a) Distribuir a los miembros del grupo en plantas totalmente separadas.</label>
+                <label><input type="radio" name="p90" value="b"> b) Intentar asignar todas las habitaciones juntas.</label>
+                <label><input type="radio" name="p90" value="c"> c) Asignar solo las suites del hotel.</label>
+                <label><input type="radio" name="p90" value="d"> d) Esperar a que el grupo llegue a medianoche para empezar a buscar libres.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> En las reservas de grupo el procedimiento establece que deben asignarse todas las habitaciones juntas en la medida de lo posible[cite: 5].</div>
+        </div>
+
+        <!-- P91 -->
+        <div class="question" data-answer="b" id="q91">
+            <p>91. ¿Qué ocurre si un cliente habitual tiene asignada la habitación 104 para una fecha futura y entra hoy un cliente cuya estancia coincide con la del habitual?</p>
+            <div class="options">
+                <label><input type="radio" name="p91" value="a"> a) Se le da la 104 al cliente que llega hoy por estar libre en el momento.</label>
+                <label><input type="radio" name="p91" value="b"> b) No se le puede asignar la 104 al cliente de hoy porque coincide con la reserva futura preasignada.</label>
+                <label><input type="radio" name="p91" value="c"> c) Se le cobra un recargo al cliente habitual.</label>
+                <label><input type="radio" name="p91" value="d"> d) Se le cancela la reserva al cliente habitual.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Una preasignación futura condiciona el presente: si los días se solapan, no se puede entregar la 104 al cliente que entra hoy[cite: 5].</div>
+        </div>
+
+        <!-- P92 -->
+        <div class="question" data-answer="b" id="q92">
+            <p>92. ¿Qué documento impreso o digital debe entregar recepción obligatoriamente al cliente a su llegada para que sea firmado?</p>
+            <div class="options">
+                <label><input type="radio" name="p92" value="a"> a) La factura proforma de la agencia.</label>
+                <label><input type="radio" name="p92" value="b"> b) La tarjeta de registro.</label>
+                <label><input type="radio" name="p92" value="c"> c) El libro de novedades.</label>
+                <label><input type="radio" name="p92" value="d"> d) El informe de auditoría nocturna.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Siempre que se aloja un cliente se le debe entregar la tarjeta de registro para que revise sus datos y estampación de firma[cite: 5].</div>
+        </div>
+
+        <!-- P93 -->
+        <div class="question" data-answer="b" id="q93">
+            <p>93. ¿Qué soporte físico tecnológico se entrega al cliente como llave de la habitación en la mayoría de hoteles?</p>
+            <div class="options">
+                <label><input type="radio" name="p93" value="a"> a) Llaves de latón tradicional con llavero pesado.</label>
+                <label><input type="radio" name="p93" value="b"> b) Tarjetas magnéticas.</label>
+                <label><input type="radio" name="p93" value="c"> c) Códigos impresos en papel térmico.</label>
+                <label><input type="radio" name="p93" value="d"> d) Mandos a distancia por radiofrecuencia.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El documento señala que las llaves entregadas a los huéspedes son tarjetas magnéticas en la gran mayoría de establecimientos[cite: 5].</div>
+        </div>
+
+        <!-- P94 -->
+        <div class="question" data-answer="b" id="q94">
+            <p>94. En el registro de entradas de GRUPOS, ¿de qué documento previo dispone recepción para organizar las asignaciones y llaves?</p>
+            <div class="options">
+                <label><input type="radio" name="p94" value="a"> a) Del kardex del director.</label>
+                <label><input type="radio" name="p94" value="b"> b) De la rooming list.</label>
+                <label><input type="radio" name="p94" value="c"> c) Del libro de caja de cafetería.</label>
+                <label><input type="radio" name="p94" value="d"> d) Del listado de averías de mantenimiento.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La rooming list enviada previamente permite asignar habitaciones, hacer los check-in y codificar las tarjetas antes del arribo del grupo[cite: 5].</div>
+        </div>
+
+        <!-- P95 -->
+        <div class="question" data-answer="b" id="q95">
+            <p>95. ¿A quién se le entregan en bloque las llaves configuradas del grupo a su llegada al hotel?</p>
+            <div class="options">
+                <label><input type="radio" name="p95" value="a"> a) A cada miembro del grupo individualmente en fila.</label>
+                <label><input type="radio" name="p95" value="b"> b) Al guía del grupo, quien se encargará de entregarlas a los componentes.</label>
+                <label><input type="radio" name="p95" value="c"> c) Al chofer del autobús.</label>
+                <label><input type="radio" name="p95" value="d"> d) Se dejan sobre el mostrador para que cada uno coja la suya.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Las llaves de todo el grupo se entregan directamente al guía o responsable, quien se encarga de repartirlas a cada integrante[cite: 5].</div>
+        </div>
+
+        <!-- P96 -->
+        <div class="question" data-answer="b" id="q96">
+            <p>96. ¿Cómo se denominan los ficheros informatizados que contienen la base de datos de clientes e intermediarios en el PMS?</p>
+            <div class="options">
+                <label><input type="radio" name="p96" value="a"> a) Rack.</label>
+                <label><input type="radio" name="p96" value="b"> b) Kardex.</label>
+                <label><input type="radio" name="p96" value="c"> c) Planning.</label>
+                <label><input type="radio" name="p96" value="d"> d) Booking.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Se denomina kardex a los ficheros e históricas bases de datos informatizadas relativas a clientes e intermediarios comercializadores[cite: 5].</div>
+        </div>
+
+        <!-- P97 -->
+        <div class="question" data-answer="b" id="q97">
+            <p>97. ¿Qué información muestra el "Planning de habitaciones" en un programa de gestión como Opera PMS?</p>
+            <div class="options">
+                <label><input type="radio" name="p97" value="a"> a) La lista de la compra del restaurante.</label>
+                <label><input type="radio" name="p97" value="b"> b) Indica por número de habitaciones y fechas qué habitaciones están reservadas por tipo y número, por quién y su estado (CL, DI, IP).</label>
+                <label><input type="radio" name="p97" value="c"> c) El salario de los trabajadores por departamento.</label>
+                <label><input type="radio" name="p97" value="d"> d) Las matrículas de los coches en el parking.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El planning muestra gráficamente por número y fecha las reservas ocupadas, el tipo de habitación, el titular y su estado de limpieza[cite: 5].</div>
+        </div>
+
+        <!-- P98 -->
+        <div class="question" data-answer="b" id="q98">
+            <p>98. ¿Qué significan las siglas de estado de habitación 'CL', 'DI' e 'IP' en la pantalla de un PMS como Opera?</p>
+            <div class="options">
+                <label><input type="radio" name="p98" value="a"> a) CL = Cancelada, DI = Directa, IP = Impagada.</label>
+                <label><input type="radio" name="p98" value="b"> b) CL = Limpia (Clean), DI = Sucia (Dirty), IP = Inspeccionada (Inspected).</label>
+                <label><input type="radio" name="p98" value="c"> c) CL = Cliente, DI = Dirección, IP = Importante.</label>
+                <label><input type="radio" name="p98" value="d"> d) CL = Club, DI = Discapacitado, IP = Individual.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> Corresponde a la codificación internacional del PMS Opera: Clean (CL) = Limpia, Dirty (DI) = Sucia, Inspected (IP) = Inspeccionada[cite: 5].</div>
+        </div>
+
+        <!-- P99 -->
+        <div class="question" data-answer="b" id="q99">
+            <p>99. ¿Qué función cumple la aplicación de "Consulta de disponibilidad" en el software PMS?</p>
+            <div class="options">
+                <label><input type="radio" name="p99" value="a"> a) Muestra la cantidad de dinero que queda en la caja fuerte.</label>
+                <label><input type="radio" name="p99" value="b"> b) Indica qué tipos de habitaciones hay y qué disponibilidad existe en unas determinadas fechas por tipo de habitación.</label>
+                <label><input type="radio" name="p99" value="c"> c) Muestra los turnos de descanso de los recepcionistas.</label>
+                <label><input type="radio" name="p99" value="d"> d) Muestra el stock de bebidas del minibar.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> La pantalla de disponibilidad refleja el saldo de habitaciones libres existente por tipologías en un rango de fechas determinado[cite: 5].</div>
+        </div>
+
+        <!-- P100 -->
+        <div class="question" data-answer="b" id="q100">
+            <p>100. ¿Cuál es la ventaja primordial de utilizar un PMS (Sistema de Gestión Hotelera) informatizado en la recepción?</p>
+            <div class="options">
+                <label><input type="radio" name="p100" value="a"> a) Permite trabajar sin necesidad de tener empleados en recepción.</label>
+                <label><input type="radio" name="p100" value="b"> b) Permite una relación interdepartamental que hace que el trabajo sea más ágil y que existan menos fallos en el trabajo.</label>
+                <label><input type="radio" name="p100" value="c"> c) Elimina la obligación de enviar la ficha de policía.</label>
+                <label><input type="radio" name="p100" value="d"> d) Evita tener que cobrar a los clientes en efectivo o tarjeta.</label>
+            </div>
+            <div class="justificacion"><strong>Solución:</strong> El PMS permite la integración interdepartamental en tiempo real, agilizando las tareas diarias y minimizando los errores operativos[cite: 5].</div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="corregirExamen()">Corregir Examen</button>
+            <button type="button" class="btn-reset" onclick="reiniciarExamen()">Reiniciar Test</button>
+        </div>
+    </form>
+
+    <div id="resultado">
+        <h3>Resultado del Simulacro</h3>
+        <p id="textoNota" style="font-size: 20px; font-weight: bold;"></p>
+        <p id="tiempoInvertido" style="font-size: 16px; margin: 5px 0; color: #00796b;"></p>
+        <div class="stats-grid">
+            <div class="stat-item stat-aciertos">Aciertos<span id="numAciertos">0</span></div>
+            <div class="stat-item stat-fallos">Fallos<span id="numFallos">0</span></div>
+            <div class="stat-item stat-blanco">Sin responder<span id="numBlanco">0</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let segundosTotales = 0;
+    let intervaloCronometro = setInterval(actualizarCronometro, 1000);
+    let examenTerminado = false;
+
+    function actualizarCronometro() {
+        if (!examenTerminado) {
+            segundosTotales++;
+            let minutos = Math.floor(segundosTotales / 60);
+            let segundos = segundosTotales % 60;
+            let minFormat = minutos < 10 ? '0' + minutos : minutos;
+            let segFormat = segundos < 10 ? '0' + segundos : segundos;
+            document.getElementById('cronometro').innerText = `⏱️ ${minFormat}:${segFormat}`;
+        }
+    }
+
+    function corregirExamen() {
+        if (examenTerminado) return;
+        examenTerminado = true;
+
+        const questions = document.querySelectorAll('.question');
+        let aciertos = 0;
+        let fallos = 0;
+        let sinResponder = 0;
+        let total = questions.length;
+
+        questions.forEach((q, index) => {
+            const correctAnswer = q.getAttribute('data-answer');
+            const selectedOption = q.querySelector(`input[name="p${index + 1}"]:checked`);
+            const justificacionDiv = q.querySelector('.justificacion');
+            
+            justificacionDiv.style.display = 'block';
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    aciertos++;
+                    q.classList.remove('incorrect');
+                    q.classList.add('correct');
+                } else {
+                    fallos++;
+                    q.classList.remove('correct');
+                    q.classList.add('incorrect');
+                }
+            } else {
+                sinResponder++;
+                q.classList.remove('correct');
+                q.classList.add('incorrect');
+            }
+        });
+
+        const notaFinal = ((aciertos / total) * 10).toFixed(2);
+        
+        let minutos = Math.floor(segundosTotales / 60);
+        let segundos = segundosTotales % 60;
+        let tiempoTexto = minutos > 0 ? `${minutos} minutos y ${segundos} segundos` : `${segundos} segundos`;
+
+        document.getElementById('textoNota').innerText = `Nota Final: ${notaFinal} / 10`;
+        document.getElementById('tiempoInvertido').innerText = `Tiempo empleado: ${tiempoTexto}`;
+        document.getElementById('numAciertos').innerText = aciertos;
+        document.getElementById('numFallos').innerText = fallos;
+        document.getElementById('numBlanco').innerText = sinResponder;
+        
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.style.display = 'block';
+        resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarExamen() {
+        document.getElementById('quizForm').reset();
+        
+        const questions = document.querySelectorAll('.question');
+        questions.forEach(q => {
+            q.classList.remove('correct', 'incorrect');
+            const justificacionDiv = q.querySelector('.justificacion');
+            justificacionDiv.style.display = 'none';
+        });
+
+        document.getElementById('resultado').style.display = 'none';
+
+        segundosTotales = 0;
+        examenTerminado = false;
+        document.getElementById('cronometro').innerText = `⏱️ 00:00`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
